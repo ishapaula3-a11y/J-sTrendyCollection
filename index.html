@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unique Souvenir Shop - Home</title>
+    <link href="css/home.css" rel="stylesheet" type="text/css" media="screen">
+    <style>
+        /* SLIDER CONTAINER */
+        .slider{
+            width:1200px;
+            height:450px;
+            margin:0 auto;
+            position:relative;
+            overflow:hidden;
+        }
+
+        /* SLIDES */
+        .slide{
+            position:absolute;
+            width:100%;
+            height:100%;
+            top:0;
+            left:0;
+            display:none;
+        }
+
+        /* IMAGES */
+        .slide img{
+            width:100%;
+            height:100%;
+            object-fit:cover;
+        }
+
+        /* DOTS CONTAINER */
+        .dots{
+            text-align:center;
+            margin-top:10px;
+        }
+
+        /* DOT STYLE */
+        .dot{
+            height:14px;
+            width:14px;
+            margin:0 5px;
+            display:inline-block;
+            border-radius:50%;
+            background-color:#bbb;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        /* ACTIVE DOT */
+        .dot.active{
+            background-color:#333;
+        }
+    </style>
+    <script src="js/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+<!-- HEADER -->
+<table width="100%" border="0">
+    <tr>
+        <td width="130">
+            <img src="images/logo.jpg" width="120" height="120" class="logo" alt="Logo">
+        </td>
+        <td>
+            <font size="7"><b>Unique Souvenir Shop</b></font>
+        </td>
+    </tr>
+</table>
+
+<hr width="100%">
+
+<p align="right">
+    <a href="pages/product.html">Products</a>
+    <a href="pages/contactus.html">Contact Us</a>
+    <a href="pages/login.html">Login</a>
+</p>
+
+<center>
+    <br><br>
+
+    <!-- SLIDER -->
+    <div class="slider">
+        <div class="slide"><img src="images/images1.png" alt="Slide 1"></div>
+        <div class="slide"><img src="images/images2.jpg" alt="Slide 2"></div>
+        <div class="slide"><img src="images/image3.jpg" alt="Slide 3"></div>
+        <div class="slide"><img src="images/images4.jpg" alt="Slide 4"></div>
+    </div>
+
+    <!-- DOTS -->
+    <div class="dots"></div>
+
+    <br><br>
+
+    <hr>
+
+    <p align="center">
+        Copyright 2026 | All Rights Reserved | Jemaica Andilabina
+    </p>
+</center>
+
+<script>
+$(document).ready(function(){
+    var slides = $(".slide");
+    var i = 0;
+    var width = 1200;
+
+    /* CREATE DOTS */
+    for(let j = 0; j < slides.length; j++){
+        $(".dots").append('<span class="dot"></span>');
+    }
+
+    var dots = $(".dot");
+
+    function updateDots(){
+        dots.removeClass("active");
+        $(dots[i]).addClass("active");
+    }
+
+    // show first slide
+    slides.hide();
+    $(slides[0]).show().css({left:0});
+    updateDots();
+
+    setInterval(function(){
+        var current = $(slides[i]);
+
+        i++;
+        if(i >= slides.length){
+            i = 0;
+        }
+
+        var next = $(slides[i]);
+        updateDots();
+
+        // prepare next slide
+        next.css({
+            left: width + "px",
+            display: "block"
+        });
+
+        // animate current out
+        current.animate({
+            left: -width + "px"
+        }, 800, function(){
+            $(this).hide().css({left:0});
+        });
+
+        // animate next in
+        next.animate({
+            left: "0px"
+        }, 800);
+
+    }, 3000);
+
+    /* CLICK DOT TO GO TO SLIDE */
+    dots.click(function(){
+        var index = $(this).index();
+        i = index;
+        slides.hide();
+        $(slides[i]).show().css({left:0});
+        updateDots();
+    });
+});
+</script>
+
+</body>
+</html>
